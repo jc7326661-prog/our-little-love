@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8c9dc">
+<meta name="description" content="Our Little Love — letters, mini-games and memories made just for you.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Our Little Love — Forever Edition</title>
+<style>
+:root{
+  --pink:#f4b8d0;--rose:#d85d91;--deep:#913e68;--ink:#67334d;
+  --paper:#fffafd;--pale:#fff0f6;--line:#f2c7d9;--ok:#2f8f5b;--bad:#c64568
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top right,#ffe5f0 0%,#fff8fb 48%,#ffe8f2 100%);
+  color:var(--ink);
+  font-family:Georgia,serif;
+  min-height:100vh;
+  overflow-x:hidden
+}
+header{text-align:center;padding:24px 16px 8px;position:relative}
+.sound-btn{
+  position:absolute;top:14px;right:14px;
+  background:#fff7fa;border:1px solid var(--line);border-radius:999px;
+  padding:7px 12px;font:700 12px Arial,sans-serif;color:var(--deep);cursor:pointer
+}
+.bunny{font-size:52px;display:inline-block;animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+h1{color:var(--deep);font-size:clamp(28px,7vw,42px);margin:6px 0}
+h2,h3{color:var(--deep);margin-top:6px}
+p{line-height:1.65}
+.sub{font:14px/1.6 Arial,sans-serif;color:#9b617c}
+.days-badge{
+  display:inline-block;margin-top:8px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px;font:700 12px Arial,sans-serif;color:#b14b79
+}
+main{max-width:780px;margin:auto;padding:8px 15px 50px}
+.panel{
+  background:#fffdfd;border:1px solid var(--line);border-radius:24px;
+  padding:22px;box-shadow:0 12px 35px #b64e7718;margin:14px 0;
+  animation:fadeIn .25s ease
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.center{text-align:center}
+.hidden{display:none!important}
+.pill{
+  display:inline-block;background:#ffe4ef;color:#a74773;
+  border-radius:30px;padding:6px 12px;font:700 11px Arial,sans-serif;letter-spacing:1px
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;transition:transform .1s ease,opacity .15s ease}
+button:active{transform:scale(.98)}
+.primary{
+  background:linear-gradient(90deg,#e983ad,#cf568d);color:white;border:0;
+  border-radius:30px;padding:13px 20px;font:bold 14px Arial,sans-serif;width:100%;margin-top:10px;
+  box-shadow:0 6px 18px #cf568d30
+}
+.secondary{
+  background:#fff7fa;color:#a74773;border:1px solid var(--line);
+  border-radius:24px;padding:10px 14px;font:bold 13px Arial,sans-serif;margin:4px 2px;display:inline-block
+}
+.danger-btn{
+  background:#fff0f4;color:#a52c52;border:1px solid #f0b6c8;
+  border-radius:24px;padding:10px 14px;font:bold 13px Arial,sans-serif;margin:4px 2px
+}
+.field{
+  width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;
+  background:#fff9fc;color:var(--ink);margin:6px 0 12px;font:15px Arial,sans-serif
+}
+.small{font:12px/1.6 Arial,sans-serif;color:#a36c85}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}
+.tile{
+  border:1px solid var(--line);border-radius:17px;padding:14px;
+  background:#fff7fa;text-align:center;margin:8px 0
+}
+.tile strong{display:block;color:var(--deep);margin:6px 0 4px}
+.answer{
+  display:block;width:100%;text-align:left;border:1px solid var(--line);
+  border-radius:13px;padding:13px 15px;background:#fff8fb;color:var(--ink);
+  margin:8px 0;font:15px Arial,sans-serif
+}
+.answer:hover:not(:disabled){background:#fff0f7;border-color:var(--rose)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#e9f9ef;border-color:var(--ok);color:#1f6841;font-weight:bold}
+.answer.wrong{background:#fdecef;border-color:var(--bad);color:#932746;animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.heart{text-align:center;font:26px Arial,sans-serif;letter-spacing:5px;margin:8px}
+.progress{height:8px;background:#f8dce8;border-radius:9px;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#ea8ab2,#d85d91);width:0;transition:width .25s}
+.letter{
+  white-space:pre-wrap;font:16px/1.9 Georgia,serif;background:#fff9fc;
+  border:1px solid var(--line);padding:20px;border-radius:16px;margin:14px 0;text-align:left
+}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.footer{text-align:center;color:#b27a94;font:12px Arial,sans-serif;padding:20px}
+.notice{
+  background:#fff0f6;border:1px solid var(--line);border-radius:13px;
+  padding:12px;font:12px/1.6 Arial,sans-serif;color:#8d4969;margin-top:12px
+}
+.gift-banner{
+  background:linear-gradient(135deg,#fff0f6,#ffe2ee);border:2px dashed #e178a5;
+  border-radius:18px;padding:14px;margin-bottom:14px;text-align:center
+}
+.q-card{
+  background:#fff9fc;border:1px solid var(--line);border-radius:16px;
+  padding:12px;margin:10px 0;text-align:left
+}
+.canvas-wrap{
+  position:relative;border-radius:20px;overflow:hidden;border:2px solid var(--line);
+  background:linear-gradient(180deg,#fff3f8 0%,#ffe3ef 100%);
+  max-width:440px;margin:12px auto;touch-action:none
+}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+.custom-frame{
+  width:100%;height:460px;border:2px solid var(--line);border-radius:18px;
+  background:#fffafd;display:block;margin:10px 0
+}
+.arcade-hud{
+  display:flex;justify-content:space-between;align-items:center;
+  max-width:440px;margin:0 auto 8px;font:700 14px Arial,sans-serif;color:var(--deep)
+}
+.memory-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:14px auto
+}
+.m-card{
+  aspect-ratio:1;border-radius:16px;border:2px solid var(--line);
+  background:linear-gradient(145deg,#ffd9ea,#f4b8d0);
+  font-size:clamp(24px,6vw,34px);display:flex;align-items:center;justify-content:center;
+  user-select:none;transition:transform .2s,background .2s;color:transparent;position:relative
+}
+.m-card::after{content:'♡';color:#fff;font-size:22px;position:absolute}
+.m-card.open,.m-card.matched{background:#fffafd;color:inherit;border-color:var(--rose);transform:scale(1.02)}
+.m-card.open::after,.m-card.matched::after{content:''}
+.m-card.matched{background:#fff0f7;border-color:#e983ad;box-shadow:0 0 12px #e983ad40}
+.float-heart{
+  position:fixed;bottom:-30px;font-size:24px;pointer-events:none;z-index:999;
+  animation:floatUp 2.6s ease-out forwards
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(.8);opacity:1}
+  100%{transform:translateY(-95vh) rotate(22deg) scale(1.3);opacity:0}
+}
+.answer:focus,button:focus,input:focus,textarea:focus,select:focus{outline:2px solid #d85d91;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <button id="soundToggle" class="sound-btn" onclick="toggleSound()" aria-label="Toggle sound">🔊 Sound On</button>
+  <div class="bunny">🐰💗</div>
+  <div class="pill">FOREVER EDITION</div>
+  <h1>Our Little Love</h1>
+  <div class="sub" id="heroSub">Made just for you — letters, mini-games &amp; memories. ♡</div>
+  <div id="daysBadge" class="days-badge hidden"></div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="panel center">
+    <div id="giftArrival" class="gift-banner hidden">
+      <strong>🎁 A new surprise from Joshua arrived!</strong>
+      <p class="small" id="giftArrivalText"></p>
+    </div>
+
+    <h2 id="homeWelcome">Welcome to our little world</h2>
+    <p>A cozy place for the love letters, mini-games, and memories Joshua made just for you.</p>
+
+    <div class="grid">
+      <div class="tile">💌<strong>Letters</strong><span class="small">Words kept forever</span></div>
+      <div class="tile">🎮<strong>Mini-Games</strong><span class="small">Play to unlock surprises</span></div>
+      <div class="tile">🌷<strong>Your Library</strong><span class="small">Every memory saved</span></div>
+    </div>
+
+    <h2>Have an occasion code?</h2>
+    <input id="occasionCode" class="field" placeholder="Enter your special code (e.g. LOVE-...)" autocomplete="off">
+    <button class="primary" onclick="redeem()">Unlock my surprise ♡</button>
+    <p id="homeMsg" class="small" aria-live="polite"></p>
+
+    <div style="margin-top:10px">
+      <button class="secondary" onclick="openLibrary()">My unlocked library <span id="libCount"></span></button>
+      <button class="secondary" onclick="show('arcade')">Cozy Bunny Arcade 🎮</button>
+      <label class="secondary">Open gift file 🎁<input type="file" accept="application/json,.json" style="display:none" onchange="redeemGiftFile(event)"></label>
+      <button class="secondary" onclick="show('installHelp')">How to install</button>
+      <button class="secondary" onclick="creatorEntry()">Master Control</button>
+    </div>
+  </section>
+
+  <!-- COZY ARCADE -->
+  <section id="arcade" class="panel center hidden">
+    <span class="pill">COZY BUNNY ARCADE</span>
+    <h2>Play anytime, Baby ♡</h2>
+    <p class="small">Practice your favourite mini-games anytime and beat your best score!</p>
+    <div class="grid">
+      <div class="tile">
+        <div style="font-size:34px">🐰💗</div>
+        <strong>Bunny Heart Catch</strong>
+        <p class="small" id="bestCatchText">Best score: 0</p>
+        <button class="primary" onclick="startFreePlay('catch')">Play Bunny Catch</button>
+      </div>
+      <div class="tile">
+        <div style="font-size:34px">🃏🌷</div>
+        <strong>Love Memory Match</strong>
+        <p class="small" id="bestMemText">Best moves: —</p>
+        <button class="primary" onclick="startFreePlay('memory')">Play Memory Match</button>
+      </div>
+    </div>
+    <button class="secondary" onclick="show('home')">Back home</button>
+  </section>
+
+  <!-- UNLOCKED LIBRARY -->
+  <section id="library" class="panel hidden">
+    <div class="center">
+      <span class="pill">YOUR LITTLE LIBRARY</span>
+      <h2>Saved forever on this device ♡</h2>
+    </div>
+    <p class="small center">Every letter and surprise you unlock stays safe right here.</p>
+    <div id="libraryList"></div>
+    <button class="primary" onclick="show('home')">Back home</button>
+  </section>
+
+  <!-- SURPRISE / LETTER -->
+  <section id="surprise" class="panel hidden">
+    <div class="center">
+      <div style="font-size:50px">🎁🐰</div>
+      <span class="pill">A SURPRISE FOR YOU</span>
+      <h2 id="surpriseTitle"></h2>
+    </div>
+    <div id="surpriseBody" class="letter"></div>
+    <div id="surpriseGameButton"></div>
+    <button class="primary" onclick="openLibrary()">View in my library ♡</button>
+    <button class="secondary" onclick="show('home')">Back home</button>
+  </section>
+
+  <!-- GAME: QUIZ -->
+  <section id="quizGame" class="panel hidden">
+    <div class="center">
+      <span class="pill" id="levelTag">LEVEL 1</span>
+      <h2 id="quizTitle">How well do you know us?</h2>
+      <div class="heart" id="quizHearts">❤️ ❤️ ❤️</div>
+      <div class="progress"><span id="quizProgressBar"></span></div>
+      <p class="small" id="quizProgressText"></p>
+    </div>
+    <h3 id="quizQ"></h3>
+    <div id="quizAnswers"></div>
+    <p id="quizMsg" class="small" aria-live="polite"></p>
+    <button id="quizNextBtn" class="primary hidden" onclick="nextQuizQuestion()">Next question</button>
+    <button id="quizBackBtn" class="secondary" onclick="backFromGame()">Back</button>
+  </section>
+
+  <!-- GAME: BUNNY HEART CATCH -->
+  <section id="catchGame" class="panel center hidden">
+    <span class="pill">BUNNY HEART CATCH</span>
+    <h2 id="catchTitle">Catch 150 points of love! ♡</h2>
+    <p class="small" id="catchSub">Drag the bunny (or use ◀ ▶ arrow keys) to catch hearts &amp; letters. Avoid storm clouds!</p>
+    <div class="arcade-hud">
+      <span id="catchScore">Score: 0 / 150</span>
+      <span id="catchHearts">❤️ ❤️ ❤️</span>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="catchCanvas" width="420" height="460"></canvas>
+    </div>
+    <div id="catchRetryWrap" class="hidden">
+      <p class="small" id="catchEndMsg"></p>
+      <button class="primary" onclick="initCatchGame()">Try again 🐰</button>
+    </div>
+    <button class="secondary" onclick="backFromGame()">Exit game</button>
+  </section>
+
+  <!-- GAME: MEMORY MATCH -->
+  <section id="memoryGame" class="panel center hidden">
+    <span class="pill">LOVE MEMORY MATCH</span>
+    <h2 id="memoryTitle">Match all the cute pairs! ♡</h2>
+    <div class="arcade-hud">
+      <span id="memPairs">Pairs: 0 / 8</span>
+      <span id="memMoves">Moves: 0</span>
+    </div>
+    <div id="memoryGrid" class="memory-grid"></div>
+    <p id="memMsg" class="small" aria-live="polite"></p>
+    <button class="secondary" onclick="initMemoryGame()">Restart cards</button>
+    <button class="secondary" onclick="backFromGame()">Exit game</button>
+  </section>
+
+  <!-- GAME: CUSTOM AI / HTML GAME -->
+  <section id="customGame" class="panel center hidden">
+    <span class="pill">SPECIAL MINI-GAME</span>
+    <h2 id="customGameTitle">A little game for you ♡</h2>
+    <iframe id="customGameFrame" class="custom-frame" sandbox="allow-scripts" title="Custom mini-game"></iframe>
+    <button id="customFallbackBtn" class="secondary hidden" onclick="handleGameWon('Surprise unlocked! ♡')">Finished playing? Open my letter ♡</button>
+    <button class="secondary" onclick="backFromGame()">Exit game</button>
+  </section>
+
+  <!-- GAME WIN SCREEN -->
+  <section id="gameWin" class="panel center hidden">
+    <div style="font-size:54px">💗🏆🐰</div>
+    <h2 id="winHeading">You did it!</h2>
+    <p id="winSub">You won the mini-game! Your surprise is ready for you.</p>
+    <button id="winOpenBtn" class="primary" onclick="openSurpriseAfterWin()">Open my surprise ♡</button>
+    <button class="secondary" onclick="replayCurrentGame()">Play again</button>
+    <button class="secondary" onclick="show('home')">Back home</button>
+  </section>
+
+  <!-- CREATOR LOGIN -->
+  <section id="creatorLogin" class="panel hidden">
+    <div class="center">
+      <div style="font-size:45px">🔐</div>
+      <h2>Joshua's Master Control</h2>
+      <p class="small">Private creator access on this device</p>
+    </div>
+    <div id="setupPin" class="hidden">
+      <p class="small">Create a creator PIN (at least 6 digits) for this browser.</p>
+      <input id="newPin" class="field" type="password" inputmode="numeric" placeholder="Create PIN (6+ digits)">
+      <button class="primary" onclick="savePin()">Set creator PIN</button>
+    </div>
+    <div id="enterPin">
+      <input id="creatorPin" class="field" type="password" inputmode="numeric" placeholder="Enter creator PIN" onkeydown="if(event.key==='Enter')login()">
+      <button class="primary" onclick="login()">Unlock Master Control</button>
+    </div>
+    <p id="loginMsg" class="small"></p>
+    <button class="secondary" onclick="show('home')">Cancel</button>
+  </section>
+
+  <!-- CREATOR CORNER / MASTER CONTROL -->
+  <section id="creator" class="panel hidden">
+    <div class="row">
+      <div><span class="pill">MASTER CONTROL</span><h2>Welcome, Joshua</h2></div>
+      <button class="secondary" style="flex:0" onclick="logout()">Lock</button>
+    </div>
+    <p class="small">Credits: Joshua S. Chavez. Make letters &amp; games for her, or drop in anything ChatGPT/AI writes for your monthsaries!</p>
+
+    <!-- AI QUICK-IMPORT DROP BOX -->
+    <div class="notice" style="background:#fff7fb">
+      <div class="row">
+        <strong>🤖 AI Quick-Import (Paste Code or Upload File)</strong>
+        <button type="button" class="secondary" style="flex:0;white-space:nowrap" onclick="copyAIPrompt()">Copy Prompt for ChatGPT 📋</button>
+      </div>
+      <p class="small">Ask ChatGPT to make a monthsary letter, JSON occasion, or a whole new HTML mini-game—then paste the code below OR upload the `.html` / `.json` file!</p>
+      <textarea id="aiDropText" class="field" rows="4" placeholder="Paste ChatGPT's JSON package, OLL: code, or full <!doctype html> mini-game code here..."></textarea>
+      <div>
+        <button type="button" class="secondary" onclick="handleAIDropText()">Load pasted code ✨</button>
+        <label class="secondary">Upload .html / .json file 📁<input type="file" accept=".html,.htm,.json,text/html,application/json" style="display:none" onchange="importCreatorFile(event)"></label>
+      </div>
+      <p id="aiDropMsg" class="small" aria-live="polite"></p>
+    </div>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+
+    <h3>Personalize for her</h3>
+    <div class="row">
+      <div>
+        <label class="small">Her cute nickname</label>
+        <input id="metaNickname" class="field" placeholder="e.g. Baby, Love, Princess">
+      </div>
+      <div>
+        <label class="small">Special start date (optional)</label>
+        <input id="metaStartDate" class="field" type="date">
+      </div>
+    </div>
+    <button class="secondary" onclick="saveMeta()">Save personal details</button>
+    <span id="metaMsg" class="small"></span>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+
+    <h3 id="formHeading">Create a new surprise</h3>
+    <input type="hidden" id="editId">
+    <label class="small">Occasion title</label>
+    <input id="newTitle" class="field" placeholder="e.g. Our 5th Monthsary">
+    <label class="small">Unlock code (leave blank to auto-generate)</label>
+    <input id="newCode" class="field" placeholder="e.g. MONTH05 or leave blank">
+    <label class="small">Your letter / message for her</label>
+    <textarea id="newMessage" class="field" rows="6" placeholder="Write your message from the heart..."></textarea>
+
+    <div class="row">
+      <div>
+        <label class="small">Mini-game for this occasion</label>
+        <select id="gameMode" class="field" onchange="toggleGameEditors()">
+          <option value="quiz">Relationship Quiz (3 hearts)</option>
+          <option value="catch">Bunny Heart Catch (Arcade)</option>
+          <option value="memory">Love Memory Match (Cards)</option>
+          <option value="custom">Custom AI / Uploaded HTML Game</option>
+          <option value="none">No game — letter only</option>
+        </select>
+      </div>
+      <div>
+        <label class="small">Unlock rule</label>
+        <select id="lockRule" class="field">
+          <option value="after">Must win game first to unlock letter</option>
+          <option value="anytime">Show letter + play game anytime</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- CUSTOM HTML GAME BOX -->
+    <div id="customGameWrap" class="notice hidden" style="background:#fffafd">
+      <strong>🎮 Custom HTML Mini-Game Code</strong>
+      <p class="small">Paste a single-file HTML/JS game (or upload an <code>.html</code> file above). When she wins, it calls <code>window.parent.postMessage('OLL_WIN','*')</code> to unlock your letter!</p>
+      <textarea id="customHtmlInput" class="field" rows="6" placeholder="<!doctype html><html>...</html>"></textarea>
+    </div>
+
+    <!-- CUSTOM QUESTION EDITOR -->
+    <div id="quizEditorWrap" class="notice" style="background:#fffafd">
+      <div class="row">
+        <strong>Quiz Questions (<span id="qCount">0</span>)</strong>
+        <div style="text-align:right">
+          <button type="button" class="secondary" onclick="addBlankQuestion()">+ Add question</button>
+          <button type="button" class="secondary" onclick="resetEditorQuestions()">Reset starter Qs</button>
+        </div>
+      </div>
+      <p class="small">Edit these so they match your real inside jokes, memories, and favourites!</p>
+      <div id="quizEditorList"></div>
+    </div>
+
+    <button class="primary" id="saveOccasionBtn" onclick="saveOccasion()">Create occasion &amp; code ♡</button>
+    <button class="secondary hidden" id="cancelEditBtn" onclick="resetForm()">Cancel editing</button>
+    <p id="creatorMsg" class="small" aria-live="polite"></p>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+
+    <h3>Your created occasions</h3>
+    <div id="occasionList"></div>
+
+    <h3>Backups &amp; Security</h3>
+    <button class="secondary" onclick="exportBackup()">Export full backup</button>
+    <button class="secondary" onclick="changePinPrompt()">Change PIN</button>
+
+    <div class="notice">
+      <b>How to share with her on another phone:</b> Tap <b>Copy Gift Link</b> on any occasion and send her the link + secret code in chat. When she opens the link, the surprise installs onto her device automatically—no server needed! (For very large custom HTML games, <b>Export file</b> + <b>Open gift file 🎁</b> on her Home screen is bulletproof.)
+    </div>
+  </section>
+
+  <!-- INSTALL HELP -->
+  <section id="installHelp" class="panel hidden">
+    <h2>Install Our Little Love</h2>
+    <p><b>Android:</b> Open in Chrome, tap ⋮, then “Install app” or “Add to Home screen”.</p>
+    <p><b>iPhone/iPad:</b> Open in Safari, tap Share, then “Add to Home Screen”.</p>
+    <p><b>Computer:</b> Use the install icon in your browser’s address bar.</p>
+    <p class="small">Requires HTTPS hosting (like Netlify). Offline play works once cached.</p>
+    <button class="primary" onclick="show('home')">Got it ♡</button>
+  </section>
+</main>
+
+<div class="footer">Made with love · Joshua S. Chavez ♡</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DBKEY='oll_forever_v3', UNLOCKKEY='oll_unlocked_v3', WONKEY='oll_won_v3', METAKEY='oll_meta_v3', PINKEY='oll_creator_pin_v3', SCOREKEY='oll_scores_v3';
+
+function readJSON(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return v!==null?v:fallback}catch{return fallback}}
+function readArr(k,fallback){const v=readJSON(k,fallback);return Array.isArray(v)?v:fallback}
+
+// Migrate v2 data smoothly if v3 is fresh
+(function migrateV2(){
+  if(!localStorage.getItem(DBKEY) && localStorage.getItem('oll_forever_v2')){
+    const oldData=readArr('oll_forever_v2',[]).map(x=>({
+      ...x,
+      gameMode: x.game===false ? 'none' : (x.gameMode||'quiz'),
+      lockLetter: !!x.lockLetter
+    }));
+    localStorage.setItem(DBKEY,JSON.stringify(oldData));
+  }
+  if(!localStorage.getItem(UNLOCKKEY) && localStorage.getItem('oll_unlocked_v2')){
+    localStorage.setItem(UNLOCKKEY,localStorage.getItem('oll_unlocked_v2'));
+  }
+  if(!localStorage.getItem(PINKEY) && localStorage.getItem('oll_creator_pin_v2')){
+    localStorage.setItem(PINKEY,localStorage.getItem('oll_creator_pin_v2'));
+  }
+})();
+
+let data=readArr(DBKEY,[]);
+let unlocked=readArr(UNLOCKKEY,[]);
+let wonIds=readArr(WONKEY,[]);
+let meta=readJSON(METAKEY,{nickname:'',startDate:'',sound:true});
+let scores=readJSON(SCOREKEY,{bestCatch:0,bestMemory:null});
+
+let activeOccasion=null;
+let freePlayMode=null;
+let editorQuestions=[];
+let quizState=null;
+let catchRaf=null;
+let memState=null;
+let customFallbackTimer=null;
+
+function saveAll(){
+  localStorage.setItem(DBKEY,JSON.stringify(data));
+  localStorage.setItem(UNLOCKKEY,JSON.stringify(unlocked));
+  localStorage.setItem(WONKEY,JSON.stringify(wonIds));
+  localStorage.setItem(METAKEY,JSON.stringify(meta));
+  localStorage.setItem(SCOREKEY,JSON.stringify(scores));
+}
+
+// Cute Web Audio Synthesizer
+let audioCtx=null;
+function beep(freq=520,dur=0.1,type='sine',vol=0.07){
+  if(meta.sound===false)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type; o.frequency.setValueAtTime(freq,audioCtx.currentTime);
+    g.gain.setValueAtTime(vol,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+dur);
+  }catch{}
+}
+function sfxGood(){beep(587,0.09,'triangle');setTimeout(()=>beep(880,0.14,'triangle'),70)}
+function sfxBad(){beep(240,0.16,'sawtooth',0.04)}
+function sfxWin(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,0.18,'triangle',0.08),i*90))}
+function toggleSound(){
+  meta.sound=meta.sound===false;
+  saveAll();
+  updateHeaderUI();
+  if(meta.sound)sfxGood();
+}
+
+function celebrateHearts(count=14){
+  const icons=['💗','🐰','✨','🌷','💌','💖'];
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='float-heart';
+      el.textContent=icons[Math.floor(Math.random()*icons.length)];
+      el.style.left=(5+Math.random()*90)+'vw';
+      el.style.animationDuration=(1.8+Math.random()*1.4)+'s';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),3300);
+    },i*80);
+  }
+}
+
+function updateHeaderUI(){
+  $('soundToggle').textContent=meta.sound===false?'🔇 Muted':'🔊 Sound On';
+  const nick=(meta.nickname||'').trim();
+  $('homeWelcome').textContent=nick?`Welcome home, ${nick} ♡`:'Welcome to our little world';
+  $('heroSub').textContent=nick?`Made just for ${nick} — letters, mini-games & memories. ♡`:'Made just for you — letters, mini-games & memories. ♡';
+  if(meta.startDate){
+    const start=new Date(meta.startDate+'T00:00:00');
+    const diff=Math.floor((Date.now()-start.getTime())/86400000)+1;
+    if(!isNaN(diff)&&diff>0){
+      $('daysBadge').textContent=`Day ${diff} of Our Forever 🌷`;
+      $('daysBadge').classList.remove('hidden');
+    }else $('daysBadge').classList.add('hidden');
+  }else $('daysBadge').classList.add('hidden');
+  $('libCount').textContent=unlocked.length?`(${unlocked.length})`:'';
+  $('bestCatchText').textContent='Best score: '+(scores.bestCatch||0);
+  $('bestMemText').textContent='Best moves: '+(scores.bestMemory?scores.bestMemory:'—');
+}
+
+function stopArcade(){
+  if(catchRaf){cancelAnimationFrame(catchRaf);catchRaf=null}
+  if(customFallbackTimer){clearTimeout(customFallbackTimer);customFallbackTimer=null}
+  const f=$('customGameFrame');
+  if(f)f.srcdoc='';
+}
+
+function show(id){
+  stopArcade();
+  document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));
+  $(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function makeCode(){
+  let c;
+  do{
+    c='LOVE-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  }while(data.some(x=>x.code===c));
+  return c;
+}
+
+function starterQuestions(){
+  return [
+    {level:1,q:'Which food does Joshua always enjoy?',a:['Chicken','Raw oysters','Olives','Seaweed'],correct:0},
+    {level:1,q:'Which of these is one of Joshua’s favourites?',a:['Beef','Sardines','Blue cheese','Pickles'],correct:0},
+    {level:1,q:'Which comfort food makes Joshua smile?',a:['Pizza','Caviar','Anchovies','Liver'],correct:0},
+    {level:1,q:'Which snack is a classic favourite for Joshua?',a:['Fries','Wasabi','Escargot','Sea urchin'],correct:0},
+    {level:1,q:'Which meal does Joshua love?',a:['Juicy burger','Boiled cabbage','Plain tofu','Sour milk'],correct:0},
+
+    {level:2,q:'What kind of future life does Joshua dream about with you?',a:['A peaceful life in nature','A noisy big-city rush','Living at an airport','Never staying anywhere'],correct:0},
+    {level:2,q:'What kind of cozy dream place has Joshua talked about building?',a:['A small peaceful ranch','A crowded nightclub','A giant shopping mall','A noisy factory'],correct:0},
+    {level:2,q:'Who is this whole little world made for?',a:['Only you ♡','Everyone on the internet','Random strangers','Just for work'],correct:0},
+    {level:2,q:'Why does Joshua make these letters and games?',a:['To celebrate every memory with you','To test browsers','For homework','By accident'],correct:0},
+    {level:2,q:'What makes a hard day instantly better for Joshua?',a:['Talking to you','Traffic jams','Doing taxes','Rainy Mondays'],correct:0},
+
+    {level:3,q:'What happens every time you unlock an occasion here?',a:['It stays saved in your library forever','It vanishes right away','You have to pay coins','It resets your phone'],correct:0},
+    {level:3,q:'How many hearts do you get in a quiz round?',a:['Three hearts','One heart','Ten hearts','Zero hearts'],correct:0},
+    {level:3,q:'Which cute animal watches over Our Little Love?',a:['A little pink bunny 🐰','An angry alligator','A grumpy seagull','A giant spider'],correct:0},
+    {level:3,q:'What colour theme wraps our little world?',a:['Soft pink & rose','Neon lime green','Pitch black','Rust orange'],correct:0},
+    {level:3,q:'What does Joshua want every monthsary & anniversary to have?',a:['Its own unique surprise & memory','The exact same message','Nothing at all','A boring spreadsheet'],correct:0}
+  ];
+}
+
+function encodeGift(obj){
+  const bytes=new TextEncoder().encode(JSON.stringify(obj));
+  let bin='';
+  bytes.forEach(b=>bin+=String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodeGift(str){
+  let b64=str.replace(/-/g,'+').replace(/_/g,'/');
+  while(b64.length%4)b64+='=';
+  const bin=atob(b64);
+  const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function upsertImportedOccasion(raw){
+  if(!raw||!raw.title||!raw.message)throw new Error('Invalid occasion');
+  const cleanCode=(raw.code?String(raw.code).trim().toUpperCase():'')||makeCode();
+  const mode=raw.gameMode||(raw.customHtml?'custom':(raw.game===false?'none':'quiz'));
+  const item={
+    id:raw.id||('occ_'+Date.now()+'_'+Math.random().toString(36).slice(2,6)),
+    title:String(raw.title),
+    message:String(raw.message),
+    code:cleanCode,
+    gameMode:mode,
+    lockLetter:raw.lockLetter!==undefined?!!raw.lockLetter:true,
+    customHtml:raw.customHtml?String(raw.customHtml):'',
+    questions:Array.isArray(raw.questions)&&raw.questions.length?raw.questions:starterQuestions(),
+    created:raw.created||new Date().toISOString()
+  };
+  const idx=data.findIndex(x=>x.code.toUpperCase()===item.code||x.id===item.id);
+  if(idx>=0)data[idx]=item; else data.push(item);
+  saveAll();
+  return item;
+}
+
+(function checkGiftHash(){
+  if(!location.hash.startsWith('#gift='))return;
+  try{
+    const payload=decodeGift(location.hash.slice(6));
+    const item=upsertImportedOccasion(payload.occasion||payload);
+    if(payload.meta){
+      if(payload.meta.nickname)meta.nickname=payload.meta.nickname;
+      if(payload.meta.startDate)meta.startDate=payload.meta.startDate;
+      saveAll();
+    }
+    history.replaceState(null,'',location.pathname+location.search);
+    if(payload.instant){
+      if(!unlocked.includes(item.id)){unlocked.push(item.id);saveAll();}
+      updateHeaderUI();
+      celebrateHearts(16);
+      sfxWin();
+      launchOccasionFlow(item);
+      return;
+    }
+    $('giftArrival').classList.remove('hidden');
+    $('giftArrivalText').textContent=`"${item.title}" is ready on your device! Enter the secret code Joshua sent you below to open it. ♡`;
+    $('occasionCode').focus();
+  }catch{
+    $('homeMsg').textContent='That gift link looked incomplete. Ask Joshua to send it again. ♡';
+  }
+})();
+
+function redeem(){
+  const code=$('occasionCode').value.trim().toUpperCase();
+  if(!code){$('homeMsg').textContent='Type your special code first, Baby. ♡';return}
+  const item=data.find(x=>x.code.toUpperCase()===code);
+  if(!item){
+    sfxBad();
+    $('homeMsg').textContent='That code is not on this device yet. If Joshua sent a Gift Link or file, open that first! ♡';
+    return;
+  }
+  $('homeMsg').textContent='';
+  $('giftArrival').classList.add('hidden');
+  $('occasionCode').value='';
+  if(!unlocked.includes(item.id)){unlocked.push(item.id);saveAll();}
+  updateHeaderUI();
+  celebrateHearts(14);
+  sfxGood();
+  launchOccasionFlow(item);
+}
+
+function redeemGiftFile(e){
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const parsed=JSON.parse(r.result);
+      const item=upsertImportedOccasion(parsed.occasion||parsed);
+      $('giftArrival').classList.remove('hidden');
+      $('giftArrivalText').textContent=`Loaded "${item.title}"! Enter the secret code Joshua sent you below to open it. ♡`;
+      sfxGood();
+    }catch{
+      sfxBad();
+      $('homeMsg').textContent='Could not read that gift file.';
+    }
+  };
+  r.readAsText(f);
+  e.target.value='';
+}
+
+function launchOccasionFlow(item){
+  activeOccasion=item;
+  freePlayMode=null;
+  const mode=item.gameMode||'quiz';
+  const needsWin=item.lockLetter && mode!=='none' && !wonIds.includes(item.id);
+  if(needsWin)startOccasionGame(item);
+  else openSurpriseLetter(item);
+}
+
+function openSurpriseLetter(item){
+  activeOccasion=item;
+  $('surpriseTitle').textContent=item.title;
+  $('surpriseBody').textContent=item.message;
+  const btnWrap=$('surpriseGameButton');
+  btnWrap.innerHTML='';
+  const mode=item.gameMode||'quiz';
+  if(mode!=='none'){
+    const label=mode==='catch'?'Play Bunny Heart Catch 🐰':mode==='memory'?'Play Love Memory Match 🃏':mode==='custom'?'Play special mini-game 🎮':'Play our relationship quiz 💗';
+    const b=document.createElement('button');
+    b.className='primary';
+    b.textContent=label;
+    b.onclick=()=>startOccasionGame(item);
+    btnWrap.appendChild(b);
+  }
+  show('surprise');
+}
+
+function openLibrary(){renderLibrary();show('library')}
+
+function renderLibrary(){
+  const root=$('libraryList');
+  root.innerHTML='';
+  const list=data.filter(x=>unlocked.includes(x.id));
+  if(!list.length){
+    root.innerHTML='<p class="small center">No unlocked surprises yet. Enter a special code on the home screen! ♡</p>';
+    return;
+  }
+  list.forEach(x=>{
+    const d=document.createElement('div');
+    d.className='tile';
+    const t=document.createElement('strong');
+    t.textContent=x.title;
+    const p=document.createElement('p');
+    p.className='small';
+    const modeName=x.gameMode==='catch'?'Bunny Heart Catch':x.gameMode==='memory'?'Memory Match':x.gameMode==='custom'?'Special Mini-Game':x.gameMode==='none'?'Love Letter':'Relationship Quiz';
+    p.textContent='Unlocked · '+modeName;
+    const b=document.createElement('button');
+    b.className='secondary';
+    b.textContent='Open ♡';
+    b.onclick=()=>launchOccasionFlow(x);
+    d.append(t,p,b);
+    root.appendChild(d);
+  });
+}
+
+// ---- MINI-GAME ROUTING ----
+function startFreePlay(mode){
+  activeOccasion=null;
+  freePlayMode=mode;
+  if(mode==='catch')initCatchGame();
+  else if(mode==='memory')initMemoryGame();
+}
+
+function startOccasionGame(item){
+  activeOccasion=item;
+  freePlayMode=null;
+  const mode=item.gameMode||'quiz';
+  if(mode==='catch')initCatchGame();
+  else if(mode==='memory')initMemoryGame();
+  else if(mode==='custom')initCustomGame(item);
+  else initQuizGame(item);
+}
+
+function backFromGame(){
+  stopArcade();
+  if(freePlayMode){show('arcade');return;}
+  if(activeOccasion && (!activeOccasion.lockLetter || wonIds.includes(activeOccasion.id))){
+    openSurpriseLetter(activeOccasion);
+  }else show('home');
+}
+
+function handleGameWon(summaryText){
+  stopArcade();
+  sfxWin();
+  celebrateHearts(18);
+  if(activeOccasion){
+    if(!wonIds.includes(activeOccasion.id)){wonIds.push(activeOccasion.id);saveAll();}
+    $('winHeading').textContent='You did it, '+(meta.nickname||'Baby')+'! 💗';
+    $('winSub').textContent=summaryText||'Your surprise letter is ready for you!';
+    $('winOpenBtn').classList.remove('hidden');
+  }else{
+    $('winHeading').textContent='Amazing job! 🌟';
+    $('winSub').textContent=summaryText||'You beat the mini-game!';
+    $('winOpenBtn').classList.add('hidden');
+  }
+  show('gameWin');
+}
+
+function openSurpriseAfterWin(){
+  if(activeOccasion)openSurpriseLetter(activeOccasion);
+  else show('home');
+}
+
+function replayCurrentGame(){
+  if(freePlayMode)startFreePlay(freePlayMode);
+  else if(activeOccasion)startOccasionGame(activeOccasion);
+  else show('home');
+}
+
+// ---- GAME 4: CUSTOM AI HTML GAME ----
+function initCustomGame(item){
+  stopArcade();
+  $('customGameTitle').textContent=item.title;
+  const fb=$('customFallbackBtn');
+  const alreadyUnlocked=!item.lockLetter||wonIds.includes(item.id);
+  fb.classList.toggle('hidden',!alreadyUnlocked);
+  show('customGame');
+  $('customGameFrame').srcdoc=item.customHtml||'<p style="font-family:sans-serif;text-align:center;padding:40px">No custom game HTML found.</p>';
+  if(!alreadyUnlocked){
+    customFallbackTimer=setTimeout(()=>fb.classList.remove('hidden'),10000);
+  }
+}
+
+window.addEventListener('message',e=>{
+  const frame=$('customGameFrame');
+  if(!frame || e.source!==frame.contentWindow)return;
+  if(e.data==='OLL_WIN' || (e.data && e.data.type==='OLL_WIN')){
+    handleGameWon('You beat the special mini-game! 💗');
+  }
+});
+
+// ---- GAME 1: 3-LEVEL QUIZ ----
+function initQuizGame(item){
+  const src=(item.questions&&item.questions.length?item.questions:starterQuestions()).map(q=>({...q,a:[...q.a]}));
+  const chosen=[];
+  [1,2,3].forEach(lvl=>{
+    const grp=src.filter(q=>Number(q.level)===lvl).sort(()=>Math.random()-.5);
+    chosen.push(...grp.slice(0,lvl===3?10:5));
+  });
+  if(!chosen.length)chosen.push(...src.sort(()=>Math.random()-.5));
+  quizState={questions:chosen,at:0,hearts:3};
+  $('quizTitle').textContent=item.title;
+  $('quizBackBtn').textContent=(item.lockLetter&&!wonIds.includes(item.id))?'Back home':'Back to the letter';
+  show('quizGame');
+  drawQuizQuestion();
+}
+
+function drawQuizQuestion(){
+  const s=quizState, q=s.questions[s.at];
+  const lvl=Number(q.level)||1;
+  $('levelTag').textContent=lvl===1?'LEVEL 1 · EASY':lvl===2?'LEVEL 2 · SWEET':'LEVEL 3 · TRUE LOVE';
+  $('quizQ').textContent=q.q;
+  $('quizHearts').textContent='❤️ '.repeat(s.hearts)+'🖤 '.repeat(3-s.hearts);
+  $('quizProgressText').textContent=`Question ${s.at+1} of ${s.questions.length}`;
+  $('quizProgressBar').style.width=((s.at/s.questions.length)*100)+'%';
+  $('quizMsg').textContent='';
+  $('quizNextBtn').classList.add('hidden');
+
+  const box=$('quizAnswers');
+  box.innerHTML='';
+  const opts=q.a.map((txt,i)=>({txt,ok:i===Number(q.correct)})).sort(()=>Math.random()-.5);
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='answer';
+    b.textContent=o.txt;
+    b.onclick=()=>answerQuiz(b,o.ok,box);
+    box.appendChild(b);
+  });
+}
+
+function answerQuiz(btn,ok,box){
+  const all=[...box.querySelectorAll('button')];
+  all.forEach(b=>b.disabled=true);
+  const q=quizState.questions[quizState.at];
+  const rightText=q.a[Number(q.correct)];
+  if(ok){
+    btn.classList.add('correct');
+    sfxGood();
+    $('quizMsg').textContent='Correct! You know us so well. 💗';
+  }else{
+    btn.classList.add('wrong');
+    all.forEach(b=>{if(b.textContent===rightText)b.classList.add('correct')});
+    sfxBad();
+    quizState.hearts--;
+    $('quizHearts').textContent='❤️ '.repeat(quizState.hearts)+'🖤 '.repeat(3-quizState.hearts);
+    $('quizMsg').textContent=quizState.hearts>0
+      ?`Oops! ${quizState.hearts} heart(s) left. ♡`
+      :'Out of hearts! Shuffling a fresh round for you... 🐰';
+  }
+  if(quizState.hearts<=0){
+    setTimeout(()=>initQuizGame(activeOccasion),1100);
+    return;
+  }
+  $('quizNextBtn').classList.remove('hidden');
+  $('quizNextBtn').textContent=quizState.at===quizState.questions.length-1?'Finish quiz ♡':'Next question →';
+}
+
+function nextQuizQuestion(){
+  if(quizState.at>=quizState.questions.length-1){
+    $('quizProgressBar').style.width='100%';
+    handleGameWon('You finished the quiz with '+quizState.hearts+' heart(s) left!');
+    return;
+  }
+  quizState.at++;
+  drawQuizQuestion();
+}
+
+// ---- GAME 2: BUNNY HEART CATCH ----
+let catchState=null;
+function initCatchGame(){
+  stopArcade();
+  $('catchRetryWrap').classList.add('hidden');
+  $('catchTitle').textContent=activeOccasion?`Win 150 pts to unlock "${activeOccasion.title}"`:'Catch as many hearts as you can! ♡';
+  show('catchGame');
+
+  const canvas=$('catchCanvas');
+  const ctx=canvas.getContext('2d');
+  const target=activeOccasion?150:99999;
+
+  catchState={x:canvas.width/2,y:canvas.height-48,score:0,hearts:3,items:[],popups:[],spawnTick:0,keys:{left:false,right:false},over:false};
+
+  const updateHud=()=>{
+    $('catchScore').textContent=activeOccasion?`Score: ${catchState.score} / ${target}`:`Score: ${catchState.score} (Best: ${scores.bestCatch||0})`;
+    $('catchHearts').textContent='❤️ '.repeat(catchState.hearts)+'🖤 '.repeat(3-catchState.hearts);
+  };
+  updateHud();
+
+  const setFromPointer=(clientX)=>{
+    const rect=canvas.getBoundingClientRect();
+    const rel=((clientX-rect.left)/rect.width)*canvas.width;
+    catchState.x=Math.max(36,Math.min(canvas.width-36,rel));
+  };
+  canvas.onpointerdown=e=>setFromPointer(e.clientX);
+  canvas.onpointermove=e=>{if(e.buttons>0||e.pointerType==='touch'||e.pointerType==='mouse')setFromPointer(e.clientX)};
+  window.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='a')catchState.keys.left=true;if(e.key==='ArrowRight'||e.key==='d')catchState.keys.right=true};
+  window.onkeyup=e=>{if(e.key==='ArrowLeft'||e.key==='a')catchState.keys.left=false;if(e.key==='ArrowRight'||e.key==='d')catchState.keys.right=false};
+
+  function loop(){
+    if(!catchState||catchState.over)return;
+    const s=catchState;
+    if(s.keys.left)s.x=Math.max(36,s.x-6.2);
+    if(s.keys.right)s.x=Math.min(canvas.width-36,s.x+6.2);
+
+    s.spawnTick++;
+    const rate=Math.max(20,38-Math.floor(s.score/25));
+    if(s.spawnTick>=rate){
+      s.spawnTick=0;
+      const r=Math.random();
+      let kind='heart', icon='💗', pts=10, spd=2.5+Math.random()*1.7+s.score*0.006;
+      if(r>0.84){kind='letter';icon='💌';pts=25;spd+=0.5;}
+      else if(r<0.24){kind='cloud';icon='⛈️';pts=0;spd+=0.4;}
+      s.items.push({x:26+Math.random()*(canvas.width-52),y:-20,kind,icon,pts,spd});
+    }
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='rgba(255,255,255,0.55)';
+    [[70,70,28],[100,72,22],[320,105,26],[348,108,20]].forEach(([cx,cy,cr])=>{
+      ctx.beginPath();ctx.arc(cx,cy,cr,0,Math.PI*2);ctx.fill();
+    });
+
+    for(let i=s.items.length-1;i>=0;i--){
+      const it=s.items[i];
+      it.y+=it.spd;
+      ctx.beginPath();
+      ctx.fillStyle=it.kind==='cloud'?'rgba(170,150,175,0.22)':it.kind==='letter'?'rgba(255,220,140,0.45)':'rgba(255,180,210,0.4)';
+      ctx.arc(it.x,it.y,20,0,Math.PI*2);
+      ctx.fill();
+      ctx.font='26px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(it.icon,it.x,it.y+1);
+
+      if(Math.abs(it.x-s.x)<40 && it.y>s.y-24 && it.y<s.y+26){
+        s.items.splice(i,1);
+        if(it.kind==='cloud'){
+          s.hearts--; sfxBad();
+          s.popups.push({x:s.x,y:s.y-26,txt:'💔',color:'#b63659',life:28});
+        }else{
+          s.score+=it.pts; sfxGood();
+          s.popups.push({x:s.x,y:s.y-26,txt:'+'+it.pts,color:'#c9437e',life:28});
+          if(s.score>(scores.bestCatch||0)){scores.bestCatch=s.score;saveAll();updateHeaderUI();}
+        }
+        updateHud();
+        if(s.hearts<=0){
+          s.over=true;
+          $('catchEndMsg').textContent=`Final score: ${s.score}. You've got this, try again! 🐰`;
+          $('catchRetryWrap').classList.remove('hidden');
+          return;
+        }
+        if(activeOccasion && s.score>=target){
+          s.over=true;
+          handleGameWon(`You caught ${s.score} points of love!`);
+          return;
+        }
+        continue;
+      }
+      if(it.y>canvas.height+30)s.items.splice(i,1);
+    }
+
+    ctx.fillStyle='#fff';ctx.strokeStyle='#e178a5';ctx.lineWidth=3;
+    ctx.beginPath();ctx.roundRect(s.x-34,s.y-8,68,26,13);ctx.fill();ctx.stroke();
+    ctx.font='34px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('🐰',s.x,s.y-18);
+
+    for(let i=s.popups.length-1;i>=0;i--){
+      const p=s.popups[i];
+      p.y-=1.3; p.life--;
+      ctx.globalAlpha=Math.max(0,p.life/28);
+      ctx.font='bold 16px Arial';ctx.fillStyle=p.color;ctx.fillText(p.txt,p.x,p.y);
+      ctx.globalAlpha=1;
+      if(p.life<=0)s.popups.splice(i,1);
+    }
+    catchRaf=requestAnimationFrame(loop);
+  }
+  catchRaf=requestAnimationFrame(loop);
+}
+
+// ---- GAME 3: LOVE MEMORY MATCH ----
+function initMemoryGame(){
+  stopArcade();
+  const icons=['🐰','💌','🌷','🍓','🧸','🌙','💍','💗'];
+  const deck=[...icons,...icons].sort(()=>Math.random()-.5);
+  memState={deck,open:[],matched:0,moves:0,busy:false};
+  $('memoryTitle').textContent=activeOccasion?`Match all pairs to unlock "${activeOccasion.title}"`:'Match all 8 cute pairs! ♡';
+  $('memMsg').textContent='Tap two cards to find matching pairs.';
+  $('memPairs').textContent='Pairs: 0 / 8';
+  $('memMoves').textContent='Moves: 0';
+  const grid=$('memoryGrid');
+  grid.innerHTML='';
+  deck.forEach((emo,idx)=>{
+    const c=document.createElement('button');
+    c.className='m-card'; c.textContent=emo;
+    c.setAttribute('aria-label','Memory card');
+    c.onclick=()=>flipCard(idx,c);
+    grid.appendChild(c);
+  });
+  show('memoryGame');
+}
+
+function flipCard(idx,btn){
+  const s=memState;
+  if(s.busy||btn.classList.contains('open')||btn.classList.contains('matched'))return;
+  beep(480,0.06,'sine',0.05);
+  btn.classList.add('open');
+  s.open.push({idx,btn,emo:s.deck[idx]});
+  if(s.open.length<2)return;
+
+  s.moves++;
+  $('memMoves').textContent='Moves: '+s.moves;
+  const [a,b]=s.open;
+  if(a.emo===b.emo){
+    a.btn.classList.add('matched'); b.btn.classList.add('matched');
+    s.matched++; s.open=[]; sfxGood();
+    $('memPairs').textContent=`Pairs: ${s.matched} / 8`;
+    $('memMsg').textContent='Sweet match! ♡';
+    if(s.matched===8){
+      if(!scores.bestMemory || s.moves<scores.bestMemory){scores.bestMemory=s.moves;saveAll();updateHeaderUI();}
+      setTimeout(()=>handleGameWon(`You matched all 8 pairs in ${s.moves} moves!`),450);
+    }
+  }else{
+    s.busy=true;
+    $('memMsg').textContent='Not a match—keep trying!';
+    setTimeout(()=>{a.btn.classList.remove('open');b.btn.classList.remove('open');s.open=[];s.busy=false;},680);
+  }
+}
+
+// ---- MASTER CONTROL / CREATOR CORNER ----
+function creatorEntry(){
+  const has=localStorage.getItem(PINKEY);
+  $('setupPin').classList.toggle('hidden',!!has);
+  $('enterPin').classList.toggle('hidden',!has);
+  $('loginMsg').textContent='';
+  show('creatorLogin');
+}
+
+function savePin(){
+  const p=$('newPin').value.trim();
+  if(!/^\d{6,}$/.test(p)){$('loginMsg').textContent='Use at least 6 digits.';return}
+  localStorage.setItem(PINKEY,p);
+  $('setupPin').classList.add('hidden');
+  $('enterPin').classList.remove('hidden');
+  $('loginMsg').textContent='PIN created! Enter it to unlock.';
+}
+
+function login(){
+  if($('creatorPin').value!==localStorage.getItem(PINKEY)){sfxBad();$('loginMsg').textContent='Incorrect PIN.';return}
+  sfxGood();
+  $('metaNickname').value=meta.nickname||'';
+  $('metaStartDate').value=meta.startDate||'';
+  if(!editorQuestions.length)editorQuestions=starterQuestions();
+  toggleGameEditors();
+  renderQuestionEditor();
+  renderCreatorList();
+  show('creator');
+}
+
+function logout(){$('creatorPin').value='';show('home')}
+
+function changePinPrompt(){
+  const p=prompt('Enter a new creator PIN (at least 6 digits):');
+  if(!p)return;
+  if(!/^\d{6,}$/.test(p.trim())){alert('PIN must be at least 6 digits.');return}
+  localStorage.setItem(PINKEY,p.trim());
+  $('creatorMsg').textContent='Creator PIN updated.';
+}
+
+function saveMeta(){
+  meta.nickname=$('metaNickname').value.trim();
+  meta.startDate=$('metaStartDate').value;
+  saveAll(); updateHeaderUI();
+  $('metaMsg').textContent='Saved! ♡';
+  setTimeout(()=>$('metaMsg').textContent='',2000);
+}
+
+function toggleGameEditors(){
+  const m=$('gameMode').value;
+  $('quizEditorWrap').classList.toggle('hidden',m!=='quiz');
+  $('customGameWrap').classList.toggle('hidden',m!=='custom');
+}
+
+function copyAIPrompt(){
+  const promptText=`I use an app called "Our Little Love" for my girlfriend. Make me a cute, pink, romantic surprise for our monthsary!
+
+You can give me EITHER:
+1) A JSON occasion package I can paste directly:
+{
+  "title": "Our Monthsary Surprise",
+  "code": "MONTH06",
+  "message": "Your sweet love letter here...",
+  "gameMode": "quiz",
+  "lockLetter": true,
+  "questions": [
+    { "level": 1, "q": "Question?", "a": ["Right answer", "Wrong 1", "Wrong 2", "Wrong 3"], "correct": 0 }
+  ]
+}
+
+OR
+
+2) A brand-new single-file HTML/JS mobile-friendly mini-game (pink & cute theme) that calls:
+window.parent.postMessage('OLL_WIN', '*');
+as soon as she wins the game!`;
+  copyText(promptText,'ChatGPT prompt copied! Paste it into ChatGPT, then drop the result back here. ♡','aiDropMsg');
+}
+
+function processDroppedContent(rawText){
+  const raw=(rawText||'').trim();
+  if(!raw){$('aiDropMsg').textContent='Paste some code or upload a file first!';return}
+
+  // 1. OLL: compact code
+  if(raw.startsWith('OLL:')){
+    try{
+      const payload=decodeGift(raw.slice(4).trim());
+      const item=upsertImportedOccasion(payload.occasion||payload);
+      renderCreatorList();
+      $('aiDropMsg').textContent=`Loaded "${item.title}" (Code: ${item.code})!`;
+      $('aiDropText').value='';
+      sfxGood();
+    }catch{$('aiDropMsg').textContent='Could not read that OLL: code.';sfxBad();}
+    return;
+  }
+
+  // 2. HTML custom mini-game
+  if(raw.startsWith('<') || /<html|<canvas|<script/i.test(raw)){
+    $('gameMode').value='custom';
+    $('customHtmlInput').value=raw;
+    toggleGameEditors();
+    $('aiDropText').value='';
+    $('aiDropMsg').textContent='HTML mini-game loaded below! Add your Occasion Title & Letter below, then tap Save ♡';
+    $('newTitle').focus();
+    sfxGood();
+    return;
+  }
+
+  // 3. JSON package or full backup
+  try{
+    const v=JSON.parse(raw);
+    if(Array.isArray(v.occasions)){
+      data=v.occasions.map(x=>({...x,gameMode:x.gameMode||(x.customHtml?'custom':(x.game===false?'none':'quiz'))}));
+      if(Array.isArray(v.unlocked))unlocked=v.unlocked;
+      if(Array.isArray(v.wonIds))wonIds=v.wonIds;
+      if(v.meta)meta={...meta,...v.meta};
+      if(v.scores)scores={...scores,...v.scores};
+      saveAll(); updateHeaderUI(); renderCreatorList();
+      $('aiDropMsg').textContent='Full backup restored!';
+    }else{
+      const item=upsertImportedOccasion(v.occasion||v);
+      renderCreatorList();
+      $('aiDropMsg').textContent=`Imported "${item.title}"! Code: ${item.code} ♡`;
+    }
+    $('aiDropText').value='';
+    sfxGood();
+  }catch{
+    sfxBad();
+    $('aiDropMsg').textContent='That didn’t look like valid JSON or HTML game code. Make sure you copied the whole block!';
+  }
+}
+
+function handleAIDropText(){processDroppedContent($('aiDropText').value)}
+
+function importCreatorFile(e){
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>processDroppedContent(r.result);
+  r.readAsText(f);
+  e.target.value='';
+}
+
+function renderQuestionEditor(){
+  $('qCount').textContent=editorQuestions.length;
+  const root=$('quizEditorList');
+  root.innerHTML='';
+  editorQuestions.forEach((q,i)=>{
+    const card=document.createElement('div'); card.className='q-card';
+    const top=document.createElement('div'); top.className='row';
+    const lbl=document.createElement('strong'); lbl.className='small'; lbl.textContent=`Question #${i+1}`;
+
+    const lvl=document.createElement('select'); lvl.className='field'; lvl.style.margin='0';
+    [[1,'Level 1 (Easy)'],[2,'Level 2 (Sweet)'],[3,'Level 3 (Hard)']].forEach(([v,t])=>{
+      const o=document.createElement('option');o.value=v;o.textContent=t;
+      if(Number(q.level)===v)o.selected=true; lvl.appendChild(o);
+    });
+    lvl.onchange=()=>{q.level=Number(lvl.value)};
+
+    const del=document.createElement('button');
+    del.type='button';del.className='danger-btn';del.style.flex='0';del.textContent='Remove';
+    del.onclick=()=>{editorQuestions.splice(i,1);renderQuestionEditor();};
+    top.append(lbl,lvl,del);
+
+    const qIn=document.createElement('input');
+    qIn.className='field'; qIn.value=q.q; qIn.placeholder='Question text...';
+    qIn.oninput=()=>{q.q=qIn.value};
+
+    const optsWrap=document.createElement('div'); optsWrap.className='grid';
+    q.a.forEach((opt,oi)=>{
+      const wrap=document.createElement('div');
+      const rLabel=document.createElement('label'); rLabel.className='small';
+      const radio=document.createElement('input');
+      radio.type='radio'; radio.name='corr_'+i; radio.checked=Number(q.correct)===oi;
+      radio.onchange=()=>{q.correct=oi};
+      rLabel.append(radio,' Correct');
+      const oIn=document.createElement('input');
+      oIn.className='field'; oIn.style.margin='3px 0'; oIn.value=opt; oIn.placeholder='Option '+(oi+1);
+      oIn.oninput=()=>{q.a[oi]=oIn.value};
+      wrap.append(rLabel,oIn); optsWrap.appendChild(wrap);
+    });
+    card.append(top,qIn,optsWrap);
+    root.appendChild(card);
+  });
+}
+
+function addBlankQuestion(){editorQuestions.unshift({level:1,q:'',a:['','','',''],correct:0});renderQuestionEditor()}
+function resetEditorQuestions(){if(confirm('Reset questions back to the starter set?')){editorQuestions=starterQuestions();renderQuestionEditor()}}
+
+function saveOccasion(){
+  const title=$('newTitle').value.trim();
+  const message=$('newMessage').value.trim();
+  let code=$('newCode').value.trim().toUpperCase();
+  const gameMode=$('gameMode').value;
+  const lockLetter=$('lockRule').value==='after';
+  const customHtml=$('customHtmlInput').value.trim();
+  const editingId=$('editId').value;
+
+  if(!title||!message){$('creatorMsg').textContent='Add an occasion title and message first.';return}
+  if(gameMode==='custom'&&!customHtml){$('creatorMsg').textContent='Paste or upload your custom HTML mini-game code first.';return}
+  if(!code)code=makeCode();
+  if(data.some(x=>x.code.toUpperCase()===code && x.id!==editingId)){$('creatorMsg').textContent='That code is already used by another occasion.';return}
+
+  let cleanQs=editorQuestions
+    .map(q=>({level:Number(q.level)||1,q:q.q.trim(),a:q.a.map(s=>s.trim()),correct:Number(q.correct)||0}))
+    .filter(q=>q.q && q.a.every(Boolean));
+  if(gameMode==='quiz' && !cleanQs.length)cleanQs=starterQuestions();
+
+  if(editingId){
+    const idx=data.findIndex(x=>x.id===editingId);
+    if(idx>=0){
+      data[idx]={...data[idx],title,code,message,gameMode,lockLetter,customHtml,questions:cleanQs};
+      $('creatorMsg').textContent=`Updated "${title}" (Code: ${code}) ♡`;
+    }
+  }else{
+    const item={
+      id:'occ_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),
+      title,code,message,gameMode,lockLetter,customHtml,questions:cleanQs,created:new Date().toISOString()
+    };
+    data.push(item);
+    $('creatorMsg').textContent=`Created "${title}"! Secret code: ${code}. Tap "Copy Gift Link" below to send it to her!`;
+  }
+  saveAll(); resetForm(); renderCreatorList(); sfxGood();
+}
+
+function editOccasion(item){
+  $('editId').value=item.id;
+  $('newTitle').value=item.title;
+  $('newCode').value=item.code;
+  $('newMessage').value=item.message;
+  $('gameMode').value=item.gameMode||'quiz';
+  $('lockRule').value=item.lockLetter?'after':'anytime';
+  $('customHtmlInput').value=item.customHtml||'';
+  editorQuestions=(item.questions&&item.questions.length?item.questions:starterQuestions()).map(q=>({...q,a:[...q.a]}));
+  toggleGameEditors();
+  renderQuestionEditor();
+  $('formHeading').textContent='Editing: '+item.title;
+  $('saveOccasionBtn').textContent='Save changes ♡';
+  $('cancelEditBtn').classList.remove('hidden');
+  window.scrollTo(0,360);
+}
+
+function resetForm(){
+  $('editId').value='';
+  $('newTitle').value='';
+  $('newCode').value='';
+  $('newMessage').value='';
+  $('gameMode').value='quiz';
+  $('lockRule').value='after';
+  $('customHtmlInput').value='';
+  editorQuestions=starterQuestions();
+  toggleGameEditors();
+  renderQuestionEditor();
+  $('formHeading').textContent='Create a new surprise';
+  $('saveOccasionBtn').textContent='Create occasion & code ♡';
+  $('cancelEditBtn').classList.add('hidden');
+}
+
+function buildGiftLink(item,instant=false){
+  const base=location.href.split('#')[0];
+  const starterStr=JSON.stringify(starterQuestions());
+  const compactItem={
+    id:item.id,title:item.title,message:item.message,code:item.code,
+    gameMode:item.gameMode,lockLetter:item.lockLetter,created:item.created
+  };
+  if(item.gameMode==='custom'&&item.customHtml)compactItem.customHtml=item.customHtml;
+  if(item.gameMode==='quiz'&&JSON.stringify(item.questions)!==starterStr)compactItem.questions=item.questions;
+  return base+'#gift='+encodeGift({occasion:compactItem,meta:{nickname:meta.nickname,startDate:meta.startDate},instant});
+}
+
+function copyText(txt,msg,targetId='creatorMsg'){
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(txt).then(()=>{$(targetId).textContent=msg;}).catch(()=>prompt('Copy this:',txt));
+  }else prompt('Copy this:',txt);
+}
+
+function renderCreatorList(){
+  const root=$('occasionList');
+  root.innerHTML='';
+  if(!data.length){root.innerHTML='<p class="small">No occasions created yet.</p>';return}
+  data.forEach((x,i)=>{
+    const d=document.createElement('div'); d.className='tile';
+    const t=document.createElement('strong'); t.textContent=x.title;
+    const p=document.createElement('p'); p.className='small';
+    const modeLabel=x.gameMode==='catch'?'Bunny Catch':x.gameMode==='memory'?'Memory Match':x.gameMode==='custom'?'Custom AI Game':x.gameMode==='none'?'Letter only':'Quiz';
+    p.textContent=`Code: ${x.code} · ${modeLabel}${x.lockLetter?' (game locks letter)':''}`;
+
+    const copyC=document.createElement('button'); copyC.className='secondary'; copyC.textContent='Copy code';
+    copyC.onclick=()=>copyText(x.code,`Code ${x.code} copied!`);
+
+    const copyL=document.createElement('button'); copyL.className='secondary'; copyL.textContent='Copy Gift Link 💌';
+    copyL.onclick=()=>{
+      const link=buildGiftLink(x,false);
+      copyText(link, link.length>6000?'Gift Link copied (it’s big because of the custom game—if chat cuts it off, use Export file instead!).':`Gift Link copied! Send it with code: ${x.code}`);
+    };
+
+    const copyI=document.createElement('button'); copyI.className='secondary'; copyI.textContent='Instant Link ✨';
+    copyI.onclick=()=>copyText(buildGiftLink(x,true),'Instant Gift Link copied!');
+
+    const prev=document.createElement('button'); prev.className='secondary'; prev.textContent='Preview';
+    prev.onclick=()=>{activeOccasion=x;if(x.gameMode!=='none'&&x.lockLetter)startOccasionGame(x);else openSurpriseLetter(x);};
+
+    const edit=document.createElement('button'); edit.className='secondary'; edit.textContent='Edit';
+    edit.onclick=()=>editOccasion(x);
+
+    const exp=document.createElement('button'); exp.className='secondary'; exp.textContent='Export file';
+    exp.onclick=()=>downloadJSON({format:'our-little-love-occasion',version:3,occasion:x},'gift-'+x.code+'.json');
+
+    const del=document.createElement('button'); del.className='danger-btn'; del.textContent='Delete';
+    del.onclick=()=>{if(confirm(`Delete "${x.title}"?`)){data.splice(i,1);saveAll();renderCreatorList();updateHeaderUI();}};
+
+    d.append(t,p,copyC,copyL,copyI,prev,edit,exp,del);
+    root.appendChild(d);
+  });
+}
+
+function downloadJSON(obj,name){
+  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function exportBackup(){
+  downloadJSON({format:'our-little-love-backup',version:3,occasions:data,unlocked,wonIds,meta,scores},'our-little-love-backup.json');
+}
+
+updateHeaderUI();
+if('serviceWorker'in navigator && location.protocol.startsWith('http')){
+  addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
